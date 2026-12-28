@@ -1,7 +1,7 @@
 {
   "_version": 3,
   "blueprint": {
-    "version": "0.1.3",
+    "version": "0.1.4",
     "name": "Twisted StarRupture Windows",
     "os": "Windows"
   },
@@ -24,22 +24,22 @@
   },
   "dir": {
     "Serverfiles": {
-      "path": "/serverfiles",
+      "path": "\\serverfiles",
       "create": false,
       "type": "normal"
     },
     "Saves": {
-      "path": "/serverfiles/StarRupture/Saved/SaveGames",
+      "path": "\\serverfiles\\StarRupture\\Saved\\SaveGames",
       "create": false,
       "type": "saves"
     },
     "Logs": {
-      "path": "/serverfiles/StarRupture/Saved/Logs",
+      "path": "\\serverfiles\\StarRupture\\Saved\\Logs",
       "create": false,
       "type": "logs"
     },
     "Console Logs": {
-      "path": "/serverfiles/logs",
+      "path": "\\serverfiles\\logs",
       "create": true,
       "type": "logs"
     }
@@ -47,7 +47,7 @@
   "game": {
     "server": {
       "backup": {
-        "StarRupture Saved": "/serverfiles/StarRupture/Saved"
+        "StarRupture Saved": "\\serverfiles\\StarRupture\\Saved"
       },
       "monitoring": {
         "type": "container",
@@ -67,7 +67,7 @@
     "config": {
       "files": {
         "DSSettings.txt": {
-          "path": "/serverfiles/DSSettings.txt",
+          "path": "\\serverfiles\\DSSettings.txt",
           "info": "Back up saves before changing session settings. After creating a world, switch to load mode before restarting.",
           "disable_edit": "0",
           "content": "{\n  \"SessionName\": \"{config_parameter id=\"session_name\"}\",\n  \"SaveGameInterval\": \"{config_parameter id=\"save_interval\"}\",\n  \"StartNewGame\": \"{config_parameter id=\"start_new_game\"}\",\n  \"LoadSavedGame\": \"{config_parameter id=\"load_saved_game\"}\",\n  \"SaveGameName\": \"{config_parameter id=\"save_game_name\"}\"\n}"
@@ -76,10 +76,10 @@
       "parameters": {
         "session_name": {
           "name": "Session name",
-          "info": "Use a unique save folder name using letters and numbers.",
+          "info": "Save folder name, up to 20 characters. Match the existing folder when loading.",
           "section": "Session",
           "type": "text",
-          "content": "StarRuptureServer"
+          "content": "MySaveGame"
         },
         "save_interval": {
           "name": "Save interval",
@@ -90,7 +90,7 @@
         },
         "start_new_game": {
           "name": "Create new world",
-          "info": "Set true only for a fresh world. Set false after the first save.",
+          "info": "Enable only for the first world creation, then disable before restarting with a save.",
           "section": "Session",
           "type": "text",
           "content": "false"
@@ -100,7 +100,7 @@
           "info": "Set false for first creation. Set true after saving.",
           "section": "Session",
           "type": "text",
-          "content": "true"
+          "content": "false"
         },
         "save_game_name": {
           "name": "Save filename",
