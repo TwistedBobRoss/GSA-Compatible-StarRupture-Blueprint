@@ -1,0 +1,64 @@
+{
+  "_version": 3,
+  "blueprint": {
+    "version": "0.1.2",
+    "name": "StarRupture Windows - Container Startup Test",
+    "os": "Windows"
+  },
+  "docker": {
+    "ports": {
+      "game": {
+        "port": "7777",
+        "multiplier": "1"
+      }
+    },
+    "image": {
+      "name": "gameserverapp/dediconnect-windows",
+      "tag": "{dynamic-os-tag}-ue5"
+    },
+    "automatic_ports": true,
+    "envs": {},
+    "mounts": {
+      "{container.home_root}/serverfiles": "C:\\Users\\ContainerUser\\serverfiles"
+    }
+  },
+  "dir": {
+    "Serverfiles": {
+      "path": "/serverfiles",
+      "create": false,
+      "type": "normal"
+    },
+    "Saves": {
+      "path": "/serverfiles/StarRupture/Saved/SaveGames",
+      "create": false,
+      "type": "saves"
+    },
+    "Logs": {
+      "path": "/serverfiles/StarRupture/Saved/Logs",
+      "create": false,
+      "type": "logs"
+    }
+  },
+  "game": {
+    "server": {
+      "backup": {},
+      "monitoring": {
+        "type": "container",
+        "recovery_mode": false
+      }
+    },
+    "type": "gsa-steam",
+    "steam": {
+      "client_id": "1631270",
+      "server_id": "3809400",
+      "requires_steam_auth": false,
+      "launch_parameters": "-NoLogo -NoProfile -Command \"Write-Output 'StarRupture container startup test: PowerShell running'; Start-Sleep -Seconds 300\"",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "user": "containeruser"
+    },
+    "config": {
+      "files": {},
+      "parameters": {}
+    }
+  }
+}
