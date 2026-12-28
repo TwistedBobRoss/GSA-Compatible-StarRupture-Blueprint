@@ -1,7 +1,7 @@
 {
   "_version": 3,
   "blueprint": {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "name": "Twisted StarRupture Windows",
     "os": "Windows"
   },
@@ -19,7 +19,7 @@
     "automatic_ports": true,
     "envs": {},
     "mounts": {
-      "{host.container_root}\\serverfiles": "C:\\Users\\ContainerUser\\serverfiles"
+      "{container.home_root}/serverfiles": "C:\\Users\\ContainerUser\\serverfiles"
     }
   },
   "dir": {
@@ -107,4 +107,3 @@
     }
   }
 }
-
