@@ -42,11 +42,13 @@ GSA assigns the game port and passes it to StarRupture via `-Port={gameserver.ga
 
 Version 0.1.1 uses GSA's documented `{container.home_root}/serverfiles` host mount. The previous `{host.container_root}` variable was not found in the current published variable reference. This correction has not been verified to resolve the port error.
 
-### Isolating container startup
+### Container startup diagnostic
 
-The [no-port diagnostic blueprint](diagnostics/starrupture-windows-no-ports.json) removes declared Docker ports and disables automatic ports. It uses an internal game port of 7777 for the test. Import it as a separate private test blueprint. It is not intended for player connections.
+The [one-port startup diagnostic](diagnostics/starrupture-windows-container-test.json) keeps the required GSA game port and launches PowerShell for five minutes in place of the game. It tests whether the GSA Windows container can start with the same port mapping. It cannot host players.
 
-If GSA permits installation with no published ports, start the test instance and inspect its container log. If it starts, this points toward the published-port configuration. If GSA adds ports automatically or refuses the blueprint, the test is inconclusive. If it fails with no ports, the generic error may refer to another container setup failure. Remove the test instance after preserving any needed data.
+Import this as a separate private blueprint. If the container starts and prints the test message, compare the game executable and launch configuration. If the same port error occurs, the game process is unlikely to be the source. GSA or the Windows Docker host must provide the underlying error to identify the binding.
+
+A previous no-port diagnostic was rejected by GSA validation and has been removed.
 
 ## Security and limitations
 
