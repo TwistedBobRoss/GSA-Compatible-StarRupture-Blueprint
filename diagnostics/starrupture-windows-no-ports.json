@@ -1,0 +1,104 @@
+{
+  "_version": 3,
+  "blueprint": {
+    "version": "0.1.1",
+    "name": "StarRupture Windows - Port Isolation Test",
+    "os": "Windows"
+  },
+  "docker": {
+    "ports": {},
+    "image": {
+      "name": "gameserverapp/dediconnect-windows",
+      "tag": "{dynamic-os-tag}-ue5"
+    },
+    "automatic_ports": false,
+    "envs": {},
+    "mounts": {
+      "{container.home_root}/serverfiles": "C:\\Users\\ContainerUser\\serverfiles"
+    }
+  },
+  "dir": {
+    "Serverfiles": {
+      "path": "/serverfiles",
+      "create": false,
+      "type": "normal"
+    },
+    "Saves": {
+      "path": "/serverfiles/StarRupture/Saved/SaveGames",
+      "create": false,
+      "type": "saves"
+    },
+    "Logs": {
+      "path": "/serverfiles/StarRupture/Saved/Logs",
+      "create": false,
+      "type": "logs"
+    }
+  },
+  "game": {
+    "server": {
+      "backup": {
+        "StarRupture Saved": "/serverfiles/StarRupture/Saved"
+      },
+      "monitoring": {
+        "type": "container",
+        "recovery_mode": false
+      }
+    },
+    "type": "gsa-steam",
+    "steam": {
+      "client_id": "1631270",
+      "server_id": "3809400",
+      "requires_steam_auth": false,
+      "launch_parameters": "-Log -unattended -Port=7777 -RCWebControlDisable -RCWebInterfaceDisable",
+      "executable": "C:\\Users\\ContainerUser\\serverfiles\\StarRuptureServerEOS.exe",
+      "user": "containeruser"
+    },
+    "config": {
+      "files": {
+        "DSSettings.txt": {
+          "path": "/serverfiles/DSSettings.txt",
+          "info": "Back up saves before changing session settings. After creating a world, switch to load mode before restarting.",
+          "disable_edit": "0",
+          "content": "{\n  \"SessionName\": \"{config_parameter id=\"session_name\"}\",\n  \"SaveGameInterval\": \"{config_parameter id=\"save_interval\"}\",\n  \"StartNewGame\": \"{config_parameter id=\"start_new_game\"}\",\n  \"LoadSavedGame\": \"{config_parameter id=\"load_saved_game\"}\",\n  \"SaveGameName\": \"{config_parameter id=\"save_game_name\"}\"\n}"
+        }
+      },
+      "parameters": {
+        "session_name": {
+          "name": "Session name",
+          "info": "Use a unique save folder name using letters and numbers.",
+          "section": "Session",
+          "type": "text",
+          "content": "StarRuptureServer"
+        },
+        "save_interval": {
+          "name": "Save interval",
+          "info": "Seconds between automatic saves.",
+          "section": "Session",
+          "type": "text",
+          "content": "300"
+        },
+        "start_new_game": {
+          "name": "Create new world",
+          "info": "Set true only for a fresh world. Set false after the first save.",
+          "section": "Session",
+          "type": "text",
+          "content": "false"
+        },
+        "load_saved_game": {
+          "name": "Load saved world",
+          "info": "Set false for first creation. Set true after saving.",
+          "section": "Session",
+          "type": "text",
+          "content": "true"
+        },
+        "save_game_name": {
+          "name": "Save filename",
+          "info": "Must match an existing save in the session folder.",
+          "section": "Session",
+          "type": "text",
+          "content": "AutoSave0.sav"
+        }
+      }
+    }
+  }
+}
