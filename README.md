@@ -46,3 +46,11 @@ Import the JSON into a private Windows blueprint and save a new DEV version. Act
 - [DSSettings reference](https://nodecraft.com/support/games/starrupture/configuring-your-starrupture-server-with-dssettings-txt)
 
 The developer's support guide could not be retrieved during this review. The DSSettings details were cross-checked using community and hosting references. This is a community draft.
+
+## Docker port-in-use error
+
+The reported GSA activity message is “Could not start game server because port is already in use.” The blueprint declares one game port and passes the assigned value through `-Port={gameserver.game_port}`. GSA's published documentation confirms the variable and image tag. The message alone does not identify a host address, protocol, or port.
+
+If GSA support can inspect the machine, request the original Docker daemon error for the failed start, including the host address, port, protocol, and any Windows networking error code. Ask them to compare the container's requested port bindings against the actual host listeners and excluded port ranges. Include the failure timestamp and server ID. No game reinstall or save deletion is necessary to collect this information.
+
+Console output logging cannot capture a failure before the container starts. No confirmed Docker bind fix has been established for this blueprint.
