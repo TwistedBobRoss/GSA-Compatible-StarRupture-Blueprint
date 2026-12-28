@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Replace the undocumented host mount variable with the documented GSA container home root.
+- Document the unresolved Docker port error and the need for the underlying binding detail.
+
 ## 0.1.0
 
 - Add initial Windows GSA + Steam blueprint draft.
