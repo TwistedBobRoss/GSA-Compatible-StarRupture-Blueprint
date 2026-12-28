@@ -1,6 +1,6 @@
 # GSA-Compatible StarRupture Blueprint
 
-A Windows-native GameServerApp (GSA) blueprint draft for the StarRupture dedicated server. Version **0.1.0** uses GSA's official Windows Unreal Engine container and Steam installation support.
+A Windows-native GameServerApp (GSA) blueprint draft for the StarRupture dedicated server. Version **0.1.1** uses GSA's official Windows Unreal Engine container and Steam installation support.
 
 ## Status
 
@@ -35,6 +35,12 @@ The dynamic OS tag is intended to select the appropriate GSA image for the Windo
 6. Rejoin and confirm the world persists. Test backup and restore on a separate instance.
 
 Never leave creation mode enabled on a world you want to keep. Back up existing saves before changing session settings.
+
+## Port troubleshooting
+
+GSA assigns the game port and passes it to StarRupture via `-Port={gameserver.game_port}`. The blueprint declares no RCON or query port. GSA does not automatically check custom port conflicts. If Docker reports a port collision even after changing the game port, obtain the underlying Docker error from GSA support. The generic dashboard message does not identify the failing binding.
+
+Version 0.1.1 uses GSA's documented `{container.home_root}/serverfiles` host mount. The previous `{host.container_root}` variable was not found in the current published variable reference. This correction has not been verified to resolve the port error.
 
 ## Security and limitations
 
