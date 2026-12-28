@@ -1,7 +1,7 @@
 {
   "_version": 3,
   "blueprint": {
-    "version": "0.1.1",
+    "version": "0.1.3",
     "name": "Twisted StarRupture Windows",
     "os": "Windows"
   },
@@ -37,6 +37,11 @@
       "path": "/serverfiles/StarRupture/Saved/Logs",
       "create": false,
       "type": "logs"
+    },
+    "Console Logs": {
+      "path": "/serverfiles/logs",
+      "create": true,
+      "type": "logs"
     }
   },
   "game": {
@@ -56,7 +61,8 @@
       "requires_steam_auth": false,
       "launch_parameters": "-Log -unattended -Port={gameserver.game_port} -RCWebControlDisable -RCWebInterfaceDisable",
       "executable": "C:\\Users\\ContainerUser\\serverfiles\\StarRuptureServerEOS.exe",
-      "user": "containeruser"
+      "user": "containeruser",
+      "executable_output_log": "C:\\Users\\ContainerUser\\serverfiles\\logs"
     },
     "config": {
       "files": {
