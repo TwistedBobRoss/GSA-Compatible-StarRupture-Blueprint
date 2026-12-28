@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.4
+
+- Use Windows host-relative path separators as shown in GSA documentation.
+- Default to neither creating nor loading a world until configured.
+- Shorten the default session name for consistency with the reference example.
+- Document the remaining unverified Docker startup failure.
+
+## 0.1.3
+
+- Register executable console output and its log directory.
+
 ## 0.1.1
 
 - Replace the undocumented host mount variable with the documented GSA container home root.
