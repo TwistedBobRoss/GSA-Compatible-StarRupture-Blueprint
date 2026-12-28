@@ -42,6 +42,12 @@ GSA assigns the game port and passes it to StarRupture via `-Port={gameserver.ga
 
 Version 0.1.1 uses GSA's documented `{container.home_root}/serverfiles` host mount. The previous `{host.container_root}` variable was not found in the current published variable reference. This correction has not been verified to resolve the port error.
 
+### Isolating container startup
+
+The [no-port diagnostic blueprint](diagnostics/starrupture-windows-no-ports.json) removes declared Docker ports and disables automatic ports. It uses an internal game port of 7777 for the test. Import it as a separate private test blueprint. It is not intended for player connections.
+
+If GSA permits installation with no published ports, start the test instance and inspect its container log. If it starts, this points toward the published-port configuration. If GSA adds ports automatically or refuses the blueprint, the test is inconclusive. If it fails with no ports, the generic error may refer to another container setup failure. Remove the test instance after preserving any needed data.
+
 ## Security and limitations
 
 The launch arguments propose disabling Unreal's web remote-control interfaces. Verify the flags work on the installed build and confirm the interfaces are inaccessible externally. Do not publicly forward TCP 7777. Restrict inbound access to the required UDP game port.
